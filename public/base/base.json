@@ -1,0 +1,31 @@
+[
+  {
+    "indice": 0,
+    "nombre": "Hotel Condor in Mar del plata",
+    "inquilino": [
+      "Julio Moura",
+      "Julio Moura"
+    ],
+    "fecha_inicio": [
+      "2026-07-25",
+      "2026-07-17"
+    ],
+    "fecha_fin": [
+      "2026-07-27",
+      "2026-07-18"
+    ]
+  },
+  {
+    "indice": 1,
+    "nombre": "Apartment in Mar del Plata",
+    "inquilino": [
+      "Ariel Montes"
+    ],
+    "fecha_inicio": [
+      "2026-07-17"
+    ],
+    "fecha_fin": [
+      "2026-07-20"
+    ]
+  }
+]

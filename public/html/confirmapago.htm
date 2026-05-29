@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <script src="../js/funciones2.js"></script> 
+      <script>EscribirHeader('Pay confirm','../');</script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    </head>
+  <body onload="CargarImagen('imagen',indice);">
+    <main id="contenido" class="flex-grow"> 
+        <div class="primero">
+       <script>
+          EscribirBanner(0);
+          const indice = new URLSearchParams(window.location.search).get('indice');
+          const fdesde = new URLSearchParams(window.location.search).get('checkin');
+          const fhasta = new URLSearchParams(window.location.search).get('checkout');
+          const adultos = new URLSearchParams(window.location.search).get('adultos');
+          const ninios = new URLSearchParams(window.location.search).get('ninios');
+          const impofinal = new URLSearchParams(window.location.search).get('impofinal');
+       </script> 
+        <center>
+          <header>
+              <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl underline text-white">
+                  Payment confirm</h1>
+          </header>
+      
+    </div>
+    <section class="property-detail">
+            <div class="flex gap-10">
+
+  <!-- Información de la propiedad (izquierda) -->
+  <div class="max-w-md border rounded-xl shadow-lg p-4 bg-white">
+    <h2 class="text-2xl font-bold mb-4">Property Details</h2>
+     <form id="formulario">
+        <script>
+         let totfin = localStorage.getItem('propiedades'+indice+'.preciofinde'); 
+      
+          document.write(
+            '<div><label name="nombre" id="nombre"><b>🏨 Name:</b> ' + localStorage.getItem('propiedades'+indice+'.nombre') + '</label></div><br>' +
+            '<div><b>🌆 City:</b> ' + localStorage.getItem('propiedades'+indice+'.ciudad') + '</div><br>' +
+            '<div><b>📍 Address:</b> ' + localStorage.getItem('propiedades'+indice+'.direccion') + '</div><br>' +
+            '<div><b>⭐ Rating:</b> ' + localStorage.getItem('propiedades'+indice+'.rating') + '</div><br>' +
+            '<div class="text-xl font-bold text-green-600 mt-3">💲 Price week: ' + localStorage.getItem('propiedades'+indice+'.precio') + '</div><br>' +
+            '<div class="text-xl font-bold text-green-600 mt-3">💲 Price weekend: $' + parseFloat(totfin).toFixed(2) + '  USD</div><br>'
+          );
+
+        
+        </script>
+        <input type="text" hidden name="nombrei" id="nombrei" />
+        <input type="text" hidden name="checkini" id="checkini" /> 
+        <input type="text" hidden name="checkouti" id="checkouti" />
+        <input type="text" hidden name="ninionis" id="ninionis" />
+        <input type="text" hidden name="adultis" id="adultis" />
+        <input type="text" hidden name="totalfinali" id="totalfinali" />
+      </div>
+        <!-- Caja de reserva (derecha) -->
+      <div class="max-w-md border rounded-xl shadow-lg p-6 bg-white">
+        <h2 class="text-2xl font-bold mb-4">Reseve details</h2>
+        <div class="space-y-6">
+          <label name="checkin" id="checkin">➡️ <b>Check in</b> : <script>document.write(new Date(fdesde));</script></label><br><br>         
+          <label name="checkout" id="checkout">⬅️ <b>Check out</b> : <script>document.write(new Date(fhasta));</script></label><br><br> 
+          <label name="adultos1" id="adultos1">🧑‍🤝‍🧑 <b>Adults</b> : <script>document.write(adultos);</script></label><br><br> 
+          <label name="ninios1" id="ninios1">🧒 <b>Children</b> : <script>document.write((ninios=='')?0:ninios);</script></label><br><br> 
+          <label id="totalfinal" name="totalfinal" style="color:green;" class="text-lg font-bold">
+        Final Price  <script>document.write(impofinal);</script>
+      </label><br><br>
+     <!--
+      <label><b>input mail</b></label>  <input type="mail" id="mail" class="border p-2 rounded text-right"/> 
+    -->
+      <div class="flex gap-2 pt-2">
+        <button type="button" 
+          class="bg-slate-800 text-white px-4 py-2 rounded shadow hover:bg-slate-700"
+          onclick="DescargarArchivoParaPago(impofinal);document.getElementById('sendmail').disabled = false;"
+          >
+           Download Pay File
+           
+        </button>
+         <input type="submit" 
+            disabled
+            id="sendmail"
+            class="bg-slate-800 text-white px-4 py-2 rounded shadow hover:bg-slate-700 visible"
+            type="button"
+            onclick=""
+            value="Send mail"
+          />
+          
+        
+      </div>
+
+    </div>
+
+  </div>
+<div class="max-w-md border rounded-xl shadow-lg p-6 bg-white">
+    <h2 class="text-2xl font-bold mb-4" style="color:red";>IMPORTANT !!!</h2>
+    <h5><label id="error" style="color:green;font-size:30px">
+          Press the "Download pay file" button to download the file 
+          containing the payment details. Then, press the "Send mail"
+          button and select the PDF's transfer file to send the payment 
+          information. 
+        <label>
+  </div>
+</div>
+  
+    <!-- Estructura de la ventana modal (oculta por defecto) -->
+    <div id="myModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModalBtn">&times;</span>
+        <center><h1><b><u>Payment process </u></b></h1></center>
+          <br>
+              <label><b>Name & surename</b></label>
+              <input type="text" id="namesurename" name="namesure" maxlength="50" class="border w-64 rounded text-right"/><br>
+              <label><b>Mail</b></label>  
+              <input type="mail" id="mailt" name="email" maxlength="50" class="border w-64 rounded text-right"/><br> 
+              <label><b>attach transfer's bank file (.pdf)</b></label>
+              <input type="file" id="archadj" name="archadj" class="border p-5 rounded text-right"/>
+              <button id="closeModalBtn" class="close-btn" 
+                      onclick=" 
+                                document.getElementById('nombrei').value = nombre.textContent;
+                                document.getElementById('checkini').value = RecortarString(checkin.textContent);
+                                document.getElementById('checkouti').value = RecortarString(checkout.textContent);
+                                document.getElementById('adultis').value = RecortarString(adultos1.textContent);
+                                document.getElementById('ninionis').value = RecortarString(ninios1.textContent);
+                                document.getElementById('totalfinali').value = RecortarString(totalfinal.textContent);
+                                                        
+                                if (!validarEmail('mailt')){
+                                    alert('the mail is invalid !!!');
+                                    event.preventDefault();
+                                }
+                                if(!validarNombreYApellido('namesurename')){
+                                    alert('the name - surename is invalid !!!');
+                                    event.preventDefault();
+                                }
+                                
+                                if(archadj.files.length > 0 &&
+                                   archadj.files[0].name.trim() !== '' &&  
+                                   archadj.files[0].type == 'application/pdf' ){
+                                  document.getElementById('myModal').style.display='none'; 
+                                  
+                                  }
+                                else{
+                                    alert('the file must be pdf format !!!');
+                                    event.preventDefault();
+                                  } 
+
+                                   
+                                "
+                                
+                                >Send mail </button>
+          </div>
+        </div>
+      </form>
+<script>
+    // JavaScript
+    const modal = document.getElementById("myModal");
+    const link = document.getElementById("sendmail");
+    const closeBtn = document.getElementById("closeModalBtn");
+
+    link.onclick = function(e) {
+      document.getElementById('myModal').style.display='block';
+      e.preventDefault(); // Evita que el enlace recargue la página
+      modal.classList.add("show");
+      
+    }
+    
+    closeBtn.onclick = function() {
+    modal.style.display = "none";
+  };
+
+  //enviar mail
+  const form = document.getElementById("formulario");
+  
+  formulario.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      let error = document.getElementById('error');
+      error.innerHTML = 'Sending mail, please wait ...!';
+
+      const formData = new FormData(form);
+      const res = await fetch("http://localhost:3000/enviar", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await res.text();
+           
+     //Grabar estadía
+      const datos = {
+                            indice: indice,
+                            nombre: nombre.textContent.substring(9),
+                            fecha_inicio: fdesde,
+                            fecha_fin: fhasta,
+                            inquilino: namesurename.value
+                           };
+      
+              fetch("/grabarestadia", {
+                             method: "POST",
+                             headers: {
+                                        "Content-Type": "application/json"
+                                      },
+                             body: JSON.stringify(datos)
+                           })
+       alert(data);
+       error.innerHTML = '';
+       window.close();
+    });
+ </script>     
+ </center>
+  <footer id="footer"><script>EscribirFooter();</script></footer> 
+ </main>
+  </body>
+</html>

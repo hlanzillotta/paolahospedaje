@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <script src="../js/funciones2.js"></script> 
+      <script>EscribirHeader('Details','../');EscribirHeaderFlatPickr();</script>
+  </head>
+  <body onload="CargarImagen('imagen',indice);">
+    <main id="contenido" class="flex-grow">   
+      <div class="primero">
+            <script>
+                EscribirBanner(0);
+                const indice = new URLSearchParams(window.location.search).get('indice');
+            </script> 
+            <center>  
+              <header>
+                <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl underline text-white"><script>document.write(localStorage.getItem('propiedades'+indice.toString()+'.nombre'))</script></h1>
+              </header>
+            </center>
+        </div>
+        <div class="container">
+          <div class="left">
+            <div id="map"></div>
+            <script>EscribirFormulario();</script>
+          </div>
+    
+          <div class="right">
+              <section class="property-detail">
+                <p>
+                  <h2 class="text-4xl font-bold text-heading">Address</h2>
+                  <span style="float:right"> 
+                      <img id="imagen" class="card" >
+                      <button id="pago" onclick="ProximaImagen('imagen',indice);"class="rounded-md bg-slate-800 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ml-2" type="button" 
+                        >Next</button> 
+                    </span> 
+                    
+                </p>  
+                <br>
+                <h5 class="text-xl text-heading">
+                  <script>document.write(localStorage.getItem('propiedades'+indice.toString()+'.direccion'))</script>
+                </h5>
+                  <br>
+                <p><h2 class="text-4xl font-bold text-heading">Price</h2>
+                <br>
+                <h5 class="text-xl text-heading font-bold ">
+                  Week => <label style="color:green"> <script> document.write(localStorage.getItem('propiedades'+indice.toString()+'.precio'))</script></label>
+                  - Weekend => <label style="color:green">
+                                <script>
+                                          let totfin = localStorage.getItem('propiedades'+indice.toString()+'.preciofinde'); 
+                                          document.write("$" + parseFloat(totfin).toFixed(2));
+                                </script> 
+                  USD</label>
+                </h5>
+                <br>
+                <p><h2 class="text-4xl font-bold text-heading">Resume information</h2>
+                <br>
+                <h5 class="text-xl text-heading ">
+                  <script>
+                          document.write('</br>');
+                          document.write('<b>Rating : </b>' +localStorage.getItem('propiedades'+indice.toString()+'.rating')+'</br>');
+                          document.write('<b>Since : </b>' +localStorage.getItem('propiedades'+indice.toString()+'.fechainicio')+'</br>');
+                          document.write('<b>To : </b>' +localStorage.getItem('propiedades'+indice.toString()+'.fechafin')+'</br>');
+                  </script>
+                  <center> 
+                            Disponibility 
+                            <!-- Calendario de Booking.com mostrar el precio por cada día-->
+                            <span class="flatpickr-day">
+                              <input type="text" value="Click here" class="rounded-md bg-slate-800 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ml-2" id="fecha"   onclick="cargarFechasOcupadas(indice,'#fecha');"/>   
+                            </span>   
+                  </center>
+                  </br>
+                </h5>
+              <hr class="h-2 border-t-0">
+              <h2 class="text-4xl font-bold text-heading primero text-white">Reserve - Pay options -</h2>
+              <div class="flex justify-center items-center gap-8 -mt-6 ">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" onclick="location.href= 'pago.htm?indice='+indice+'&medio=visa';" class="mt-2 w-1/4 object-cover h-20"/>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" onclick="location.href = 'pago.htm?indice='+indice+'&medio=master'" class="mt-10 w-1/8 object-cover h-20 "/>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" onclick="location.href ='pago.htm?indice='+indice+'&medio=paypal'" class="mt-6 w-1/4 object-cover h-30"/><!--w-1/3 object-cover h-30-->
+              </div>
+            </section> 
+      </div> 
+      </div>
+      <script>EscribirIconoWhatsApp();</script>   
+      <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6p8X180HSviHffNwHI34g7mJ5rlL36UI&callback=initMap1"
+          refer > 
+    </script>
+    <footer id="footer"><script>EscribirFooter();</script></footer> 
+  </main>
+  </body>
+</html>

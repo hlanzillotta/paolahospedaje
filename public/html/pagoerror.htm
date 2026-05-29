@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+       <script src="../js/funciones2.js"></script>
+       <script>EscribirHeader('Wrong payment','../');</script>
+  </head>
+  <body class="flex flex-col min-h-screen" onload="CargarImagen('imagen',indice);"><!--onload="CargarImagen('imagen',indice);"-->
+     <main id="contenido" class="flex-grow"> 
+        <div class="primero">
+                <script>
+                    EscribirBanner(0);
+                    const indice = new URLSearchParams(window.location.search).get('indice');
+                </script> 
+                <center>  
+                  <header>
+                    <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl underline text-white"><script>document.write(localStorage.getItem('propiedades'+indice.toString()+'.nombre'))</script></h1>
+                  </header>
+                </center>
+        </div>
+        <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl  text-red"><i class="fa-solid fa fa-times" style='color: red; '" ></i>  No se ha podido realizar el pago.</h1>
+        <footer id="footer">
+            <script>
+                    EscribirFooter();
+                    EscribirIconoWhatsApp();
+            </script>
+        </footer>
+    </main>   
+  </body>
+</html>

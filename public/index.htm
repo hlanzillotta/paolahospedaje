@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head >
+    <script src="./js/funciones2.js"></script> 
+    <script src="./js/base.js"></script> 
+    <script>EscribirHeader('Barbara Lodging','./')</script>
+  </head>
+  <body class="flex flex-col min-h-screen" onload="AbrirVentanaCookies(event);">
+     <main id="contenido" class="flex-grow">
+        <div class="primero">
+            <script>EscribirBanner(1);</script>
+            <!-- SEARCH -->
+            <div class="booking-search">
+              <div class="booking-field">
+                <span><b>Where</b></span><br>
+                <center>
+                  Select <select class="select" id="tiposprop" onchange="Buscar();">
+                            <option>All</option>
+                            <option>Beach</option>
+                            <option>Adventure</option>
+                            <option>City</option>
+                          </select> 
+                </center>
+              </div><!--booking field-->
+              <div class="booking-field">
+                 <label>Check in</label>
+                 <input type="date" id="checkin" onclick="SetearFechaHoy(this.id)" onkeydown="return false;" >
+              </div>
+              <div class="booking-field">
+                 <label>Check out</label>
+                 <input type="date" id="checkout" onclick="SetearFechaHoy(this.id)" onkeydown="return false;">
+              </div>
+              <div class="booking-field1">
+                 <span><b>Who - Add Guests</b></span><br>
+                 Adults :<input type="number" placeholder="adults" min="1"  id="adultos"/><br>
+              </div>
+              <button class="booking-btn" onclick="Buscar()"><i class="fa-solid fa-search"></i></button>
+            </div> <!-- END BOOKING-SEARCH -->
+         </div> <!--primero-->
+        <div class="container ">
+            <div class="left">
+                <div id="map"></div>
+                  <!-- FORM -->
+                  <script>EscribirFormulario();</script>
+                </div>
+                <!-- PROPERTIES -->
+                <div class="right ">
+                  <h3>Propiedades destacadas</h3>
+                  <div id="cont" class="carousel"></div>
+                </div>
+            </div><!--LEFT-->
+            
+          </div><!--CONTAINER-->
+          <script>EscribirIconoWhatsApp();</script> 
+          <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6p8X180HSviHffNwHI34g7mJ5rlL36UI&callback=initMap" async defer></script>
+          <!-- Estructura de la ventana modal (oculta por defecto) -->
+          <div id="myModal" class="modal">
+               <div class="modal-content">
+                  <span class="close-btn" id="closeModalBtn">&times;</span>
+                  <center><h1><b><u>Cookies Policy </u></b></h1> </center>
+                      <br>
+                      <p>  
+                        Si usted continua navegando implica que acepta las políticas de las cookies.
+                        <br>
+                        Si usted desea saber más haga clic en el enlace a pié de página.
+                      </p>  
+                 
+                  <br>
+                  <button id="closeModalBtn" class="close-btn" onclick="document.cookie = 'valor=yes;';document.getElementById('myModal').style.display='none';" >Accept</button>
+               </div>
+          </div>
+  <script>
+    // JavaScript para abrir/cerrar
+    const modal = document.getElementById("myModal");
+    const closeBtn = document.getElementById("closeModalBtn");
+     
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+      
+  };
+   
+   
+</script> 
+<footer id="footer">
+      <script>EscribirFooter();</script>
+</footer>
+   </main>
+ </body>
+</html>

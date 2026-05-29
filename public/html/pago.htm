@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="../js/funciones2.js"></script> 
+      <script>EscribirHeader('Payment','../');EscribirHeaderFlatPickr();</script>
+     </head>
+  </head>
+  <body>
+    <main id="contenido" class="flex-grow"> 
+    <div class="primero">
+       <script>
+          EscribirBanner(0);
+          const indice = new URLSearchParams(window.location.search).get('indice');
+       </script> 
+        <center>
+          <header>
+              <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl underline text-white">Confirmation & Payment</h1>
+          </header>
+        </center>
+    </div>
+    <section class="property-detail">
+            <div class="flex gap-10">
+
+  <!-- Información de la propiedad (izquierda) -->
+  <div class="max-w-md border rounded-xl shadow-lg p-4 bg-white">
+    <h2 class="text-2xl font-bold mb-4">Property Details</h2>
+    <script>
+      let totfin = localStorage.getItem('propiedades'+indice+'.preciofinde'); 
+      
+      document.write(
+        '<div><b>🏨 Name:</b> ' + localStorage.getItem('propiedades'+indice+'.nombre') + '</div><br>' +
+        '<div><b>🌆 City:</b> ' + localStorage.getItem('propiedades'+indice+'.ciudad') + '</div><br>' +
+        '<div><b>📍 Address:</b> ' + localStorage.getItem('propiedades'+indice+'.direccion') + '</div><br>' +
+        '<div><b>⭐ Rating:</b> ' + localStorage.getItem('propiedades'+indice+'.rating') + '</div><br>' +
+        '<div class="text-xl font-bold text-green-600 mt-3">💲 Price week: ' + localStorage.getItem('propiedades'+indice+'.precio') + '</div><br>' +
+        '<div class="text-xl font-bold text-green-600 mt-3">💲 Price weekend: $' + parseFloat(totfin).toFixed(2) + '  USD</div><br>'
+      );
+    </script>
+  </div>
+  <!-- Caja de reserva (derecha) -->
+  <div class="max-w-md border rounded-xl shadow-lg p-6 bg-white">
+    <h2 class="text-2xl font-bold mb-4">Payment details</h2>
+    <div class="space-y-6">
+      <label>➡️ <b>Check in</b>
+      <input type="date" id="desde" class="border p-2 rounded text-right"
+        required onkeydown="return false;"
+        onclick="cargarFechasOcupadas(indice,'#desde');" onchange="calcular.click();" /><button id="delchin" class="bg-slate-800 text-white px-2 py-2 rounded shadow hover:bg-slate-700" onclick="desde.value='';calcular.onclick();">delete</button> </label></br>
+         
+      <label>⬅️ <b>Check out</b></label>
+      <input type="date" id="hasta" class="border p-1 rounded text-right"
+        required onkeydown="return false;"
+        onclick="cargarFechasOcupadas(indice,'#hasta');" onchange="calcular.click();" /><button id="delchout" class="bg-slate-800 text-white px-2 py-2 rounded shadow hover:bg-slate-700" onclick="hasta.value='';calcular.onclick();">delete</button></br>
+
+      <label>🧑‍🤝‍🧑 <b>Adults</b></label>
+      <input type="number" id="adults" class="border p-1 rounded text-right"
+        min="1" value="1"
+        oninput="validity.valid || (value='');"
+        onkeydown="return false;"
+        onchange="calcular.click();" required></br>
+
+      <label>🧒 <b>Children</b></label>
+      <input type="number" id="childs" class="border p-2 rounded text-right"
+        min="0" placeholder = "under five years"
+        oninput="validity.valid || (value='');"
+        onkeydown="return false;"
+        onchange="calcular.click();" required></br></br>
+
+      <label id="totalfinal" style="color:green;" class="text-lg font-bold">
+        Final Price = $
+      </label>
+
+      <div class="flex gap-2 pt-2">
+        <button id="calcular"
+          class="bg-slate-800 text-white px-4 py-2 rounded shadow hover:bg-slate-700"
+          type="button"
+          onclick="CalcularPrecioFinal('adults','childs','totalfinal','desde','hasta','terminos');">
+          Calculate
+        </button>
+        <input type="submit" id="resetear" onclick="HabilitarDeshabilitarCampos(false);document.getElementById('pago').disabled = true;" disabled value="Restart"
+          class="bg-slate-800 text-white px-4 py-2 rounded shadow hover:bg-slate-700 disabled:opacity-50">
+
+        <input type="submit" id="pago" disabled value="Pay"
+          class="bg-slate-800 text-white px-4 py-2 rounded shadow hover:bg-slate-700 disabled:opacity-50" onclick="location.href = 'confirmapago.htm?indice='+indice+'&checkin='+desde.value+'&checkout='+hasta.value+'&adultos='+adults.value+'&ninios='+childs.value+'&impofinal='+totalfinal.innerText.substring(12)">
+      </div>
+
+      <div class="text-sm pt-3">
+        <input type="checkbox" id="terminos" required disabled>
+        Read the  
+        <a href="#" class="enlace" id="openModalLink">
+          <u>terms and conditions</u>
+        </a>before Payment
+      </div>
+
+    </div>
+
+  </div>
+<div class="max-w-md border rounded-xl shadow-lg p-6 bg-white">
+    <h2 class="text-2xl font-bold mb-4">Validation process</h2>
+    <h5><label id="error" style="color:red;"><label>
+  </div>
+</div>
+
+             <script>        
+                  
+             </script>
+          </h5>
+        </section>
+      
+    <!-- Estructura de la ventana modal (oculta por defecto) -->
+    <div id="myModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModalBtn">&times;</span>
+        <center><h1><b><u>Terms & Conditions </u></b></h1></center>
+        <p><u>Read this document</u><br>  
+          <br><a class="enlace" href="../docs/condicionespolititcascacelacion.pdf" target="_blank" >Conditions & Cancellation policies</a>
+        </p>  
+        <button id="closeModalBtn" class="close-btn" onclick="document.getElementById('myModal').style.display='none'; terminos.checked = true;">I agree </button>
+      </div>
+    </div>
+
+<script>
+    // JavaScript para abrir/cerrar
+    const modal = document.getElementById("myModal");
+    const link = document.getElementById("openModalLink");
+    const closeBtn = document.getElementById("closeModalBtn");
+
+    link.onclick = function(e) {
+      document.getElementById('myModal').style.display='block';
+      e.preventDefault(); // Evita que el enlace recargue la página
+      modal.classList.add("show");
+    }
+    
+    closeBtn.onclick = function() {
+    modal.style.display = "none";
+  };
+</script>
+
+    <br>
+   
+ <footer id="footer">
+   <script>
+           EscribirFooter();
+           EscribirIconoWhatsApp();
+   </script>
+ </footer>
+</main>
+  </body>
+</html>

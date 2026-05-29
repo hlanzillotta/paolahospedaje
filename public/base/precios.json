@@ -1,0 +1,43 @@
+[
+  {
+    "indice": 0,
+    "nombre": "Hotel Condor in Mar del plata",
+    "fecha_precio": [ 
+        { "fecha": "2026-05-01", "precio": 100 },
+        { "fecha": "2026-05-02", "precio": 120 },
+        { "fecha": "2026-05-03", "precio": 150 },
+        { "fecha": "2026-05-23", "precio": 250 },
+        { "fecha": "2026-05-31", "precio": 350 },
+        { "fecha": "2026-07-17", "precio": 450 },
+        { "fecha": "2026-07-18", "precio": 450 },
+        { "fecha": "2026-07-19", "precio": 450 },
+        { "fecha": "2026-07-20", "precio": 450 },
+        { "fecha": "2026-07-21", "precio": 450 },
+        { "fecha": "2026-07-22", "precio": 450 },
+        { "fecha": "2026-07-25", "precio": 480 },
+        { "fecha": "2026-07-26", "precio": 480 },
+        { "fecha": "2026-07-27", "precio": 500 }
+
+    ]
+  },
+  {
+    "indice": 1,
+    "nombre": "Apartment in Mar del Plata",
+    "fecha_precio": [ 
+        { "fecha": "2026-05-01", "precio": 100 },
+        { "fecha": "2026-05-02", "precio": 120 },
+        { "fecha": "2026-05-03", "precio": 150 },
+        { "fecha": "2026-05-23", "precio": 250 },
+        { "fecha": "2026-05-31", "precio": 350 },
+        { "fecha": "2026-07-17", "precio": 450 },
+        { "fecha": "2026-07-18", "precio": 450 },
+        { "fecha": "2026-07-19", "precio": 450 },
+        { "fecha": "2026-07-20", "precio": 450 },
+        { "fecha": "2026-07-21", "precio": 450 },
+        { "fecha": "2026-07-22", "precio": 450 },
+        { "fecha": "2026-07-25", "precio": 480 },
+        { "fecha": "2026-07-26", "precio": 480 },
+        { "fecha": "2026-07-27", "precio": 500 }
+    ]
+  }
+]

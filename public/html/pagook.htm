@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="../js/funciones2.js"></script> 
+    <script>EscribirHeader('Success pyament','../');</script>
+  </head>  
+  <body onload="CargarImagen('imagen',indice);">
+    <main id="contenido" class="flex-grow">   
+      <div class="primero">
+          <script>
+              EscribirBanner(0);
+              const indice = new URLSearchParams(window.location.search).get('indice');
+              const fdesde = new URLSearchParams(window.location.search).get('desde');
+              const fhasta = new URLSearchParams(window.location.search).get('hasta');
+              
+          </script> 
+          <center>  
+            <header>
+              <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl underline text-white"><script>document.write(localStorage.getItem('propiedades'+indice.toString()+'.nombre'))</script></h1>
+            </header>
+          </center>
+      </div>
+      <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading md:text-5xl lg:text-6xl  text-red"><i class="fa-solid fa-check" style="color: green;">
+      </i> The payment was succefully !!!</h1>
+      <script>
+             //alert(secion.data.mail);
+             const nombre = localStorage.getItem('propiedades'+indice.toString()+'.nombre');
+             document.write(nombre);
+             document.write('</br>' + fdesde + '</br>' + fhasta);
+             //document.writeln(customer_details.email);
+             //JSON
+             const datos = {
+                            indice: indice,
+                            nombre: nombre,
+                            fecha_inicio: fdesde,
+                            fecha_fin: fhasta
+                           };
+      
+              fetch("/grabarestadia", {
+                             method: "POST",
+                             headers: {
+                                        "Content-Type": "application/json"
+                                      },
+                             body: JSON.stringify(datos)
+                           })
+                      .then(res => res.json())
+                      .then(data => {
+                        console.log("Respuesta del servidor:", data);
+                        //alert(data);
+                      })
+                      .catch(error => console.error(error));
+                    EscribirIconoWhatsApp();
+    </script>
+    <footer id="footer">
+       <script>EscribirFooter();</script>
+    </footer>  
+    </main>
+  </body>
+</html>
